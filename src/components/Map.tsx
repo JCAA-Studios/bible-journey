@@ -68,13 +68,12 @@ export function Map({ progress, onSelectLevel }: MapProps) {
         const prog = progress.levels[key];
         const isCompleted = prog?.completed;
         const isUnlocked = idx === 0 || progress.levels[getLevelKey(book.id, chapters[idx - 1].number)]?.completed;
-        const isPlayable = ch.number <= 10; // Only first 10 fully ready
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, isPlayable ? 22 : 16, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 20, 0, Math.PI * 2);
         if (isCompleted) {
           ctx.fillStyle = '#4CAF50';
-        } else if (isUnlocked && isPlayable) {
+        } else if (isUnlocked) {
           ctx.fillStyle = '#FFD700';
         } else {
           ctx.fillStyle = '#999';
@@ -94,7 +93,7 @@ export function Map({ progress, onSelectLevel }: MapProps) {
         // Stars if completed
         if (isCompleted && prog.stars > 0) {
           ctx.font = '12px Arial';
-          ctx.fillText('★'.repeat(prog.stars), p.x, p.y + 28);
+          ctx.fillText('\u2605'.repeat(prog.stars), p.x, p.y + 28);
         }
 
         if (hovered === idx) {
@@ -137,10 +136,8 @@ export function Map({ progress, onSelectLevel }: MapProps) {
       if (dist < 25) {
         const ch = chapters[i];
         const prevCompleted = i === 0 || progress.levels[getLevelKey(book.id, chapters[i - 1].number)]?.completed;
-        if (ch.number <= 10 && prevCompleted) {
+        if (prevCompleted) {
           onSelectLevel(book.id, ch.number);
-        } else if (ch.number > 10) {
-          alert('More chapters coming soon! Complete the first 10 to see the structure.');
         } else {
           alert('Complete the previous chapter first!');
         }
